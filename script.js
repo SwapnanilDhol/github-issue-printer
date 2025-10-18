@@ -385,14 +385,13 @@ class GitHubIssuePrinter {
         (issue) =>
           this.monitoringStartedAt &&
           new Date(issue.created_at) > this.monitoringStartedAt &&
-          (this.lastIssueNumber === null ||
-            issue.number > this.lastIssueNumber)
+          (this.lastIssueNumber === null || issue.number > this.lastIssueNumber)
       );
 
       // Update last issue number
       if (newIssues.length > 0) {
         const highestNewNumber = Math.max(
-          ...(newIssues.map((issue) => issue.number))
+          ...newIssues.map((issue) => issue.number)
         );
         this.lastIssueNumber =
           this.lastIssueNumber === null
@@ -552,9 +551,7 @@ class GitHubIssuePrinter {
       let currentLine = "";
 
       for (const word of words) {
-        const candidate = currentLine
-          ? `${currentLine} ${word}`
-          : word;
+        const candidate = currentLine ? `${currentLine} ${word}` : word;
 
         if (candidate.length <= maxLength) {
           currentLine = candidate;
@@ -566,8 +563,9 @@ class GitHubIssuePrinter {
         }
 
         if (word.length > maxLength) {
-          const wordChunks =
-            word.match(new RegExp(`.{1,${maxLength}}`, "g")) || [word];
+          const wordChunks = word.match(
+            new RegExp(`.{1,${maxLength}}`, "g")
+          ) || [word];
           wrapped.push(...wordChunks.slice(0, -1));
           currentLine = wordChunks[wordChunks.length - 1];
         } else {
