@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Issue Printer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <main>
+            <header>
+                <div class="logo">
+                    <div class="logo-icon">🎫</div>
+                </div>
+                <div class="header-text">
+                    <h1>GitHub Issue Printer</h1>
+                    <p>Print GitHub issues on your thermal printer</p>
+                </div>
+            </header>
+
+            <div class="printer-section">
+                <h2>
+                    <span class="radio-indicator"></span>
+                    Printer Connection
+                </h2>
+                <button id="connectPrinter" class="btn btn-primary">Connect to Printer</button>
+                <button id="testPrint" class="btn btn-secondary" disabled>Test Print</button>
+                <button id="debugConnection" class="btn btn-outline" disabled>Debug Connection</button>
+            </div>
+
+            <div class="github-section">
+                <h2>GitHub Repository</h2>
+                
+                <div class="input-group">
+                    <label for="repoInput">Repository (owner/repo)</label>
+                    <input type="text" id="repoInput" placeholder="e.g., facebook/react" required>
+                    <small>Format: owner/repository-name</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="githubToken">GitHub Token (optional, for private repos)</label>
+                    <input type="password" id="githubToken" placeholder="ghp_xxxxxxxxxxxx">
+                    <small>Personal access token for authentication</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="pollInterval">Check Interval (seconds)</label>
+                    <input type="number" id="pollInterval" value="30" min="10" max="300">
+                </div>
+
+                <div class="monitoring-buttons">
+                    <button id="startMonitoring" class="btn btn-outline">Start Monitoring</button>
+                    <button id="stopMonitoring" class="btn btn-danger" disabled>Stop Monitoring</button>
+                </div>
+            </div>
+
+            <div class="activity-section">
+                <h2>Activity Log</h2>
+                <div id="activityLog" class="activity-log">
+                    <p class="no-activity">No activity yet. Connect printer and start monitoring to see logs.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
